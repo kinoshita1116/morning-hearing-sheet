@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>毎朝スッキリ起きるアプリ｜ヒアリングシート</title>
+  <style>
+    :root {
+      --bg: #fffaf5;
+      --card: #ffffff;
+      --border: #f0e4d7;
+      --text: #27201a;
+      --muted: #786a5e;
+      --accent: #ea580c;
+      --accent-soft: #fff1e6;
+      --line: #06c755;
+      --line-dark: #05a847;
+      --shadow: 0 2px 10px rgba(60, 35, 15, 0.05);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 250, 245, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+    .header-inner {
+      max-width: 560px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .title {
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .subtitle {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .progress-wrap {
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .progress-text {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+    .progress-track {
+      width: 88px;
+      height: 7px;
+      background: #f3e6da;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #fb923c, #ea580c);
+      transition: width 0.25s ease;
+    }
+    main {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 16px 16px 110px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .intro {
+      background: linear-gradient(135deg, #fff5eb 0%, #ffffff 100%);
+      font-size: 14px;
+      gap: 6px;
+    }
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .step-badge {
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+    .step-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .q-block {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .q-label {
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .q-hint {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--muted);
+      margin-left: 4px;
+    }
+    .sub-label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+    .time-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 420px) {
+      .time-grid { grid-template-columns: 1fr; }
+    }
+    .time-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .time-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+    }
+    input[type="time"] {
+      appearance: none;
+      -webkit-appearance: none;
+      background: #fff;
+      border: 1px solid #decbb8;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      font-family: inherit;
+    }
+    .badge-info {
+      font-size: 12px;
+      color: #9a3412;
+      background: var(--accent-soft);
+      border: 1px solid #fed7aa;
+      border-radius: 12px;
+      padding: 9px 12px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chips.stack {
+      flex-direction: column;
+    }
+    .chip {
+      appearance: none;
+      -webkit-appearance: none;
+      background: #fff;
+      color: var(--text);
+      border: 1.5px solid #e4d5c6;
+      border-radius: 12px;
+      padding: 10px 13px;
+      font-size: 13px;
+      line-height: 1.4;
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      -webkit-tap-highlight-color: transparent;
+      min-height: 42px;
+    }
+    .chip[data-selected="true"] {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(234, 88, 12, 0.25);
+    }
+    .chip[data-selected="true"]::before {
+      content: "✓ ";
+    }
+    input[type="text"], textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    input[type="text"]:focus, textarea:focus {
+      border-color: var(--accent);
+      background: #fff;
+    }
+    textarea { resize: vertical; }
+    .preview-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .reset-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 12px;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 4px;
+    }
+    pre {
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 12px;
+      line-height: 1.55;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+    footer {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    }
+    .footer-inner {
+      max-width: 560px;
+      margin: 0 auto;
+      display: flex;
+      gap: 10px;
+    }
+    .action-btn {
+      flex: 1;
+      border-radius: 14px;
+      padding: 13px 12px;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      min-height: 48px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+    .action-btn:active { transform: scale(0.98); }
+    .btn-copy {
+      background: var(--bg);
+      color: var(--text);
+      border: 1.5px solid #decbb8;
+    }
+    .btn-line {
+      background: var(--line);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(6, 199, 85, 0.28);
+    }
+    .btn-line:hover { background: var(--line-dark); }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 86px;
+      transform: translateX(-50%);
+      background: #27201a;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 30;
+      white-space: nowrap;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <div class="title">☀️ 毎朝スッキリ起きるアプリ・ヒアリング</div>
+        <div class="subtitle">タップ＆ひとこと入力で3〜5分で完了</div>
+      </div>
+      <div class="progress-wrap">
+        <div id="progressText" class="progress-text">0 / 15</div>
+        <div class="progress-track"><div id="progressBar" class="progress-fill"></div></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="card intro">
+      <div>
+        自分専用の「毎朝エネルギッシュに起きられるアプリ」を作るために、今の生活リズムや好みを教えて！
+      </div>
+      <div style="font-size: 13px; color: var(--muted);">
+        選択肢はタップするだけ、自由記述は思いつく範囲でOK。最後に下の<strong>「LINEで送る」</strong>を押せばそのまま返信できます。
+      </div>
+    </section>
+
+    <!-- STEP 1 -->
+    <section class="card">
+      <div class="step-header">
+        <span class="step-badge">STEP 1</span>
+        <h2 class="step-title">今の朝と、理想の朝</h2>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label">1. 平日と休日の「寝る・起きる時間」はだいたい何時？</div>
+        <div class="time-grid">
+          <div class="time-box">
+            <div class="sub-label">平日</div>
+            <div class="time-row"><span>寝る</span><input id="weekdaySleep" type="time" value="00:00" /></div>
+            <div class="time-row"><span>起きる</span><input id="weekdayWake" type="time" value="07:00" /></div>
+          </div>
+          <div class="time-box">
+            <div class="sub-label">休日</div>
+            <div class="time-row"><span>寝る</span><input id="weekendSleep" type="time" value="01:00" /></div>
+            <div class="time-row"><span>起きる</span><input id="weekendWake" type="time" value="09:30" /></div>
+          </div>
+        </div>
+        <div id="jetlagBadge" class="badge-info"></div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label">2. 今の朝でつらいこと・困っていることは？<span class="q-hint">（複数タップOK）</span></div>
+        <div class="chips" data-group="struggles" data-mode="multi">
+          <button type="button" class="chip" data-value="アラームが鳴っても布団から出られない">布団から出られない</button>
+          <button type="button" class="chip" data-value="スヌーズを何回も押してしまう">スヌーズを連打してしまう</button>
+          <button type="button" class="chip" data-value="起きても30分〜1時間頭がボーッとする">起きてからずっとボーッとする</button>
+          <button type="button" class="chip" data-value="午前中に強い眠気やだるさが来る">午前中に眠気・だるさが来る</button>
+          <button type="button" class="chip" data-value="夜ついスマホや動画を見て寝るのが遅くなる">夜スマホで寝るのが遅くなる</button>
+          <button type="button" class="chip" data-value="寝つきが悪い・途中で目が覚める">寝つきが悪い／途中覚醒</button>
+        </div>
+        <input id="strugglesOther" type="text" placeholder="その他の悩みやスヌーズ回数など（任意）" />
+      </div>
+
+      <div class="q-block">
+        <label class="q-label" for="idealMorning">3.「毎朝エネルギッシュに起きられた！」と感じる理想の朝は？</label>
+        <textarea id="idealMorning" rows="2" placeholder="例：7時に一発で起きて、すぐ頭が冴えて作業や運動を始められる状態"></textarea>
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="card">
+      <div class="step-header">
+        <span class="step-badge">STEP 2</span>
+        <h2 class="step-title">今の生活習慣・環境チェック</h2>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label">4. カフェイン（コーヒー・エナドリ・お茶など）は飲む？</div>
+        <div class="chips" data-group="caffeineFreq" data-mode="single">
+          <button type="button" class="chip" data-value="毎日よく飲む">毎日よく飲む</button>
+          <button type="button" class="chip" data-value="たまに飲む">たまに飲む</button>
+          <button type="button" class="chip" data-value="ほとんど飲まない">ほとんど飲まない</button>
+        </div>
+        <div class="time-row" style="justify-content: flex-start; gap: 10px; color: var(--muted);">
+          <span>普段最後に飲む時間（目安）：</span>
+          <input id="caffeineLastTime" type="time" value="15:00" />
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label">5. 寝る前に布団でスマホ・PCを見る時間は？</div>
+        <div class="chips" data-group="nightScreen" data-mode="single">
+          <button type="button" class="chip" data-value="ほぼ見ない">ほぼ見ない</button>
+          <button type="button" class="chip" data-value="15分くらい">15分くらい</button>
+          <button type="button" class="chip" data-value="30分〜1時間">30分〜1時間</button>
+          <button type="button" class="chip" data-value="1時間以上（寝落ちしがち）">1時間以上（寝落ちしがち）</button>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label">6. 日中の運動習慣は？</div>
+        <div class="chips" data-group="exercise" data-mode="single">
+          <button type="button" class="chip" data-value="ほぼデスクワーク">ほぼデスクワーク</button>
+          <button type="button" class="chip" data-value="通勤などでよく歩く">よく歩く</button>
+          <button type="button" class="chip" data-value="週1〜2回運動">週1〜2回運動</button>
+          <button type="button" class="chip" data-value="週3回以上運動">週3回以上運動</button>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label">7. 普段の朝ごはんは？<span class="q-hint">（複数OK）</span></div>
+        <div class="chips" data-group="breakfast" data-mode="multi">
+          <button type="button" class="chip" data-value="食べない">食べない</button>
+          <button type="button" class="chip" data-value="パン・菓子パン系">パン・菓子パン系</button>
+          <button type="button" class="chip" data-value="ご飯・卵・納豆など">ご飯・卵・納豆など</button>
+          <button type="button" class="chip" data-value="プロテイン・ヨーグルト等">プロテイン・ヨーグルト等</button>
+          <button type="button" class="chip" data-value="コーヒーだけ">コーヒーだけ</button>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label">8. 寝室の光と今の目覚まし環境</div>
+        <div class="sub-label">朝の自然光</div>
+        <div class="chips" data-group="sunlight" data-mode="single">
+          <button type="button" class="chip" data-value="遮光カーテンで真っ暗">遮光カーテンで真っ暗</button>
+          <button type="button" class="chip" data-value="少し入る">少し入る</button>
+          <button type="button" class="chip" data-value="しっかり入る">しっかり入る</button>
+        </div>
+        <div class="sub-label">スマート照明（SwitchBot / Hue 等）</div>
+        <div class="chips" data-group="smartLight" data-mode="single">
+          <button type="button" class="chip" data-value="持っている">持っている</button>
+          <button type="button" class="chip" data-value="持っていない">持っていない</button>
+        </div>
+        <div class="sub-label">今使っている目覚まし（複数OK）</div>
+        <div class="chips" data-group="currentAlarm" data-mode="multi">
+          <button type="button" class="chip" data-value="スマホ標準アラーム">スマホ標準アラーム</button>
+          <button type="button" class="chip" data-value="目覚まし時計">目覚まし時計</button>
+          <button type="button" class="chip" data-value="光目覚まし">光目覚まし</button>
+          <button type="button" class="chip" data-value="他の目覚ましアプリ">他の目覚ましアプリ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="card">
+      <div class="step-header">
+        <span class="step-badge">STEP 3</span>
+        <h2 class="step-title">どんなアプリにしたい？</h2>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label">9. 一番サポートしてほしい機能は？<span class="q-hint">（複数タップOK）</span></div>
+        <div class="chips stack" data-group="features" data-mode="multi">
+          <button type="button" class="chip" data-value="日中のカフェイン締切カウントダウン・運動チェック">☕ 日中：カフェイン締切タイマー・運動チェック</button>
+          <button type="button" class="chip" data-value="夜のスマホ切り上げ・就寝前ルーティン通知">🌙 夜：寝る前のスマホ切り上げ・入眠ガイド</button>
+          <button type="button" class="chip" data-value="起床時のサンライズ発光画面・メロディック音アラーム">🌅 起きる瞬間：画面サンライズ発光・音楽アラーム</button>
+          <button type="button" class="chip" data-value="起床後30分の覚醒ルーティン（朝日・朝食ガイド）">⚡ 起きた直後30分：朝日＆朝食ウォームアップガイド</button>
+          <button type="button" class="chip" data-value="毎日の起床時刻の規則性（SRI）スコア・グラフ記録">📊 ふり返り：起床の規則性スコア＆エネルギー推移グラフ</button>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label">10. 科学的根拠（論文・理論）の見せ方はどれが好き？</div>
+        <div class="chips stack" data-group="evidenceStyle" data-mode="single">
+          <button type="button" class="chip" data-value="A. 論文リンクや数値データまでしっかり読みたい">A. 論文リンクや数値データまでしっかり読みたい</button>
+          <button type="button" class="chip" data-value="B. なぜ効くかを1〜2行の豆知識でサクッと知りたい">B. 「なぜ効くか」を1〜2行の豆知識でサクッと知りたい</button>
+          <button type="button" class="chip" data-value="C. 根拠は裏側にあればOK、画面は超シンプルがいい">C. 根拠は裏側にあればOK。画面はとにかくシンプルがいい</button>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label">11. 毎日アプリを触る手間、どれくらいなら続けられそう？</div>
+        <div class="chips" data-group="effort" data-mode="single">
+          <button type="button" class="chip" data-value="1日1〜2タップだけ（超ミニマル）">1日1〜2タップだけ</button>
+          <button type="button" class="chip" data-value="朝晩30秒のチェックリストくらいならOK">朝晩30秒チェックくらい</button>
+          <button type="button" class="chip" data-value="運動や食事もしっかり記録したい">運動・食事もしっかり記録</button>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label">12. 好きなデザインの雰囲気は？</div>
+        <div class="chips" data-group="designVibe" data-mode="single">
+          <button type="button" class="chip" data-value="クール・ミニマル・データ重視">クール・ミニマル</button>
+          <button type="button" class="chip" data-value="明るく爽やか・朝っぽいウェルネス系">爽やか・朝っぽい系</button>
+          <button type="button" class="chip" data-value="ゲーム感覚・連続記録で楽しく続ける系">ゲーム・ストリーク系</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4 -->
+    <section class="card">
+      <div class="step-header">
+        <span class="step-badge">STEP 4</span>
+        <h2 class="step-title">使う端末・アラームの考え方</h2>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label">13. 主に使う端末は？<span class="q-hint">（複数OK）</span></div>
+        <div class="chips" data-group="devices" data-mode="multi">
+          <button type="button" class="chip" data-value="iPhone">iPhone</button>
+          <button type="button" class="chip" data-value="Android">Android</button>
+          <button type="button" class="chip" data-value="PC">PC</button>
+          <button type="button" class="chip" data-value="Apple Watch / スマートウォッチあり">スマートウォッチあり</button>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label">14. Webアプリでのアラーム機能について</div>
+        <div class="sub-label" style="font-weight: 400;">
+          ブラウザの仕様上、スマホをスリープ（画面オフ）にするとアラーム音が鳴らせない制限があります。どちらの使い方がよさそう？
+        </div>
+        <div class="chips stack" data-group="alarmApproach" data-mode="single">
+          <button type="button" class="chip" data-value="① 目覚まし音はスマホ標準を使い、アプリは準備・起床後ルーティン・記録に特化（おすすめ）">① 目覚ましはスマホ標準を使い、アプリは準備・起床後ルーティン・記録に特化（おすすめ）</button>
+          <button type="button" class="chip" data-value="② 充電しながら画面オンで、光＋音楽の目覚まし時計としても使いたい">② 充電しながら画面オンで、光＋音楽の目覚まし時計としても使いたい</button>
+          <button type="button" class="chip" data-value="③ 両方試してから決めたい">③ 両方試してから決めたい</button>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <label class="q-label" for="freeNotes">15. 使い始めたい時期・わがままリクエスト（任意）</label>
+        <textarea id="freeNotes" rows="3" placeholder="例：来週から試してみたい！／こんな機能があったらテンション上がる！など何でも"></textarea>
+      </div>
+    </section>
+
+    <!-- PREVIEW -->
+    <section class="card" style="gap: 10px;">
+      <div class="preview-header">
+        <div class="q-label">📝 送られる回答プレビュー</div>
+        <button id="resetBtn" type="button" class="reset-btn">入力をリセット</button>
+      </div>
+      <pre id="summaryOutput"></pre>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <button id="copyBtn" type="button" class="action-btn btn-copy">📋 コピーする</button>
+      <button id="lineShareBtn" type="button" class="action-btn btn-line">💬 LINEで送る</button>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast">コピーしました！LINEに貼り付けて送ってね</div>
+
+  <script>
+    const STORAGE_KEY = 'morning_app_hearing_deploy_v1';
+    const state = {
+      weekdaySleep: '00:00',
+      weekdayWake: '07:00',
+      weekendSleep: '01:00',
+      weekendWake: '09:30',
+      struggles: [],
+      strugglesOther: '',
+      idealMorning: '',
+      caffeineFreq: '',
+      caffeineLastTime: '15:00',
+      nightScreen: '',
+      exercise: '',
+      breakfast: [],
+      sunlight: '',
+      smartLight: '',
+      currentAlarm: [],
+      features: [],
+      evidenceStyle: '',
+      effort: '',
+      designVibe: '',
+      devices: [],
+      alarmApproach: '',
+      freeNotes: ''
+    };
+
+    const textInputs = [
+      'weekdaySleep', 'weekdayWake', 'weekendSleep', 'weekendWake',
+      'strugglesOther', 'idealMorning', 'caffeineLastTime', 'freeNotes'
+    ];
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        Object.assign(state, saved);
+      } catch (_) {}
+      textInputs.forEach(id => {
+        const el = document.getElementById(id);
+        if (el && state[id] !== undefined) el.value = state[id];
+      });
+      syncChips();
+      render();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (_) {}
+    }
+
+    function syncChips() {
+      document.querySelectorAll('[data-group]').forEach(groupEl => {
+        const key = groupEl.dataset.group;
+        const mode = groupEl.dataset.mode;
+        groupEl.querySelectorAll('.chip').forEach(btn => {
+          const val = btn.dataset.value;
+          const selected = mode === 'multi'
+            ? Array.isArray(state[key]) && state[key].includes(val)
+            : state[key] === val;
+          btn.dataset.selected = selected ? 'true' : 'false';
+        });
+      });
+    }
+
+    function timeToMinutes(t) {
+      if (!t || !t.includes(':')) return 0;
+      const [h, m] = t.split(':').map(Number);
+      return h * 60 + m;
+    }
+
+    function calcWakeDiffHours() {
+      let diff = Math.abs(timeToMinutes(state.weekendWake) - timeToMinutes(state.weekdayWake));
+      if (diff > 720) diff = 1440 - diff;
+      return (diff / 60).toFixed(1);
+    }
+
+    function calcProgress() {
+      let done = 1;
+      if (state.struggles.length > 0 || state.strugglesOther.trim()) done++;
+      if (state.idealMorning.trim()) done++;
+      if (state.caffeineFreq) done++;
+      if (state.nightScreen) done++;
+      if (state.exercise) done++;
+      if (state.breakfast.length > 0) done++;
+      if (state.sunlight) done++;
+      if (state.smartLight) done++;
+      if (state.currentAlarm.length > 0) done++;
+      if (state.features.length > 0) done++;
+      if (state.evidenceStyle) done++;
+      if (state.effort) done++;
+      if (state.designVibe) done++;
+      if (state.devices.length > 0 && state.alarmApproach) done++;
+      return done;
+    }
+
+    function buildSummary() {
+      const join = arr => (arr && arr.length ? arr.join(' / ') : '（未選択）');
+      const val = s => (s && s.trim() ? s.trim() : '（未回答）');
+      const wakeDiff = calcWakeDiffHours();
+
+      return [
+        '【毎朝エネルギッシュに起きるアプリ・ヒアリング回答】',
+        '',
+        '■ 1. 生活リズム・理想の朝',
+        `・平日：就寝 ${state.weekdaySleep} ／ 起床 ${state.weekdayWake}`,
+        `・休日：就寝 ${state.weekendSleep} ／ 起床 ${state.weekendWake}（起床のズレ：約${wakeDiff}時間）`,
+        `・今の悩み：${join(state.struggles)}${state.strugglesOther.trim() ? '（補足：' + state.strugglesOther.trim() + '）' : ''}`,
+        `・理想の朝：${val(state.idealMorning)}`,
+        '',
+        '■ 2. 生活習慣・寝室環境',
+        `・カフェイン：${val(state.caffeineFreq)}（最後の目安：${state.caffeineLastTime}）`,
+        `・寝る前スマホ：${val(state.nightScreen)}`,
+        `・日中の運動：${val(state.exercise)}`,
+        `・朝ごはん：${join(state.breakfast)}`,
+        `・自然光：${val(state.sunlight)} ／ スマート照明：${val(state.smartLight)}`,
+        `・今の目覚まし：${join(state.currentAlarm)}`,
+        '',
+        '■ 3. アプリの希望',
+        `・欲しい機能：${join(state.features)}`,
+        `・科学的根拠の見せ方：${val(state.evidenceStyle)}`,
+        `・続けられる入力量：${val(state.effort)}`,
+        `・デザイン雰囲気：${val(state.designVibe)}`,
+        '',
+        '■ 4. 端末・アラーム・その他',
+        `・使う端末：${join(state.devices)}`,
+        `・アラーム方針：${val(state.alarmApproach)}`,
+        `・時期／リクエスト：${val(state.freeNotes)}`
+      ].join('\n');
+    }
+
+    function render() {
+      const done = calcProgress();
+      document.getElementById('progressText').textContent = `${done} / 15`;
+      document.getElementById('progressBar').style.width = `${Math.round((done / 15) * 100)}%`;
+
+      const diff = Number(calcWakeDiffHours());
+      const badge = document.getElementById('jetlagBadge');
+      if (diff >= 1.5) {
+        badge.textContent = `💡 平日と休日の起床差は約 ${diff} 時間（社会的時差ボケが起きやすい傾向。規則性サポートが効きそうです！）`;
+      } else {
+        badge.textContent = `✨ 平日と休日の起床差は約 ${diff} 時間（リズムはかなり安定しています！）`;
+      }
+
+      document.getElementById('summaryOutput').textContent = buildSummary();
+    }
+
+    document.querySelectorAll('[data-group]').forEach(groupEl => {
+      const key = groupEl.dataset.group;
+      const mode = groupEl.dataset.mode;
+      groupEl.addEventListener('click', e => {
+        const btn = e.target.closest('.chip');
+        if (!btn) return;
+        const val = btn.dataset.value;
+        if (mode === 'multi') {
+          const list = Array.isArray(state[key]) ? [...state[key]] : [];
+          const idx = list.indexOf(val);
+          if (idx >= 0) list.splice(idx, 1);
+          else list.push(val);
+          state[key] = list;
+        } else {
+          state[key] = state[key] === val ? '' : val;
+        }
+        syncChips();
+        saveState();
+        render();
+      });
+    });
+
+    textInputs.forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('input', () => {
+        state[id] = el.value;
+        saveState();
+        render();
+      });
+    });
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.style.opacity = '1';
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => { toast.style.opacity = '0'; }, 2400);
+    }
+
+    async function copySummary() {
+      const text = buildSummary();
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast('コピーしました！LINEに貼り付けて送ってね');
+      } catch (_) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('コピーしました！LINEに貼り付けて送ってね');
+      }
+    }
+
+    document.getElementById('copyBtn').addEventListener('click', copySummary);
+
+    document.getElementById('lineShareBtn').addEventListener('click', () => {
+      const text = buildSummary();
+      const url = 'https://line.me/R/share?text=' + encodeURIComponent(text);
+      window.location.href = url;
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_KEY);
+      Object.assign(state, {
+        weekdaySleep: '00:00', weekdayWake: '07:00', weekendSleep: '01:00', weekendWake: '09:30',
+        struggles: [], strugglesOther: '', idealMorning: '', caffeineFreq: '', caffeineLastTime: '15:00',
+        nightScreen: '', exercise: '', breakfast: [], sunlight: '', smartLight: '', currentAlarm: [],
+        features: [], evidenceStyle: '', effort: '', designVibe: '', devices: [], alarmApproach: '', freeNotes: ''
+      });
+      textInputs.forEach(id => { document.getElementById(id).value = state[id]; });
+      syncChips();
+      render();
+      showToast('入力をリセットしました');
+    });
+
+    loadState();
+  </script>
+</body>
+</html>
